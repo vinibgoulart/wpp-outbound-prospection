@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WA Leads</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>WA Leads</span>
+      </div>
+      <div class="top-actions">
+        <span id="dueChip" class="chip" title="Mensagens pendentes"
+          >0 pendentes</span
+        >
+        <button id="fireBtn" class="btn btn-primary">Disparar</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="lists">Listas</button>
+      <button class="tab" data-tab="settings">Config</button>
+      <button class="tab" data-tab="logs">Logs</button>
+    </nav>
+
+    <main>
+      <!-- LISTAS -->
+      <section id="view-lists" class="view active">
+        <div id="listsContainer" class="cards"></div>
+        <button id="newListBtn" class="btn btn-block">+ Nova lista</button>
+      </section>
+
+      <!-- EDITOR DE LISTA -->
+      <section id="view-editor" class="view">
+        <button id="backBtn" class="link-back">&larr; Voltar</button>
+
+        <label class="field">
+          <span>Nome da lista</span>
+          <input
+            id="listName"
+            type="text"
+            placeholder="Ex.: Leads frios - junho"
+          />
+        </label>
+
+        <h3 class="section-title">Cadência de mensagens</h3>
+        <p class="hint">
+          Defina quando cada mensagem deve sair (em dias após o lead entrar na
+          lista). Use <code>{nome}</code> ou <code>{primeiro_nome}</code> para
+          personalizar.
+        </p>
+        <div id="stepsContainer"></div>
+        <button id="addStepBtn" class="btn btn-soft btn-block">
+          + Adicionar mensagem
+        </button>
+
+        <h3 class="section-title">Adicionar leads</h3>
+        <p class="hint">
+          Um por linha. Formatos aceitos: <code>11999999999</code> ou
+          <code>Nome, 11999999999</code>
+        </p>
+        <textarea
+          id="bulkLeads"
+          rows="4"
+          placeholder="João, 11999998888&#10;Maria, 11988887777"
+        ></textarea>
+        <button id="addLeadsBtn" class="btn btn-soft btn-block">
+          Adicionar à lista
+        </button>
+
+        <h3 class="section-title">Leads (<span id="leadCount">0</span>)</h3>
+        <div id="leadsContainer" class="leads"></div>
+
+        <div class="editor-footer">
+          <button id="saveListBtn" class="btn btn-primary btn-block">
+            Salvar lista
+          </button>
+        </div>
+      </section>
+
+      <!-- CONFIG -->
+      <section id="view-settings" class="view">
+        <label class="field-row">
+          <span>Disparo automático ao abrir o WhatsApp</span>
+          <input id="setAutoSend" type="checkbox" />
+        </label>
+        <label class="field">
+          <span>Código do país padrão</span>
+          <input id="setCountry" type="text" placeholder="55" />
+        </label>
+        <label class="field">
+          <span>Intervalo mínimo entre envios (segundos)</span>
+          <input id="setMin" type="number" min="2" />
+        </label>
+        <label class="field">
+          <span>Intervalo máximo entre envios (segundos)</span>
+          <input id="setMax" type="number" min="2" />
+        </label>
+        <label class="field">
+          <span>Limite de envios por dia</span>
+          <input id="setDaily" type="number" min="0" />
+        </label>
+        <button id="saveSettingsBtn" class="btn btn-primary btn-block">
+          Salvar configurações
+        </button>
+        <p class="hint">
+          Intervalos maiores e limites diários menores reduzem o risco de
+          bloqueio do número.
+        </p>
+      </section>
+
+      <!-- LOGS -->
+      <section id="view-logs" class="view">
+        <button id="clearLogsBtn" class="btn btn-soft">Limpar logs</button>
+        <div id="logsContainer" class="logs"></div>
+      </section>
+    </main>
+
+    <script src="../lib/core.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

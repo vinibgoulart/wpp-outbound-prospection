@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "WA Leads - Cadência de mensagens",
+  "version": "1.0.0",
+  "description": "Crie listas de leads e dispare mensagens em cadência (agora, +3 dias, +7 dias...) automaticamente no WhatsApp Web.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "WA Leads",
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
